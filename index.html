@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvoSpecWDP Competition</title>
+<meta name="claude:search" content="Website for EvoSpecWDP, a proposed competition at GECCO 2027 on evolutionary algorithms for the winner determination problem in spectrum combinatorial auctions. Visitors read the problem, dataset, evaluation rules, how to take part, timeline, FAQ and contact details. It has an elegant academic look with a serif title and a fine ultramarine band-plan grid showing an illustrative licence allocation, like a regulator's auction results chart.">
+<link rel="icon" type="image/svg+xml" href="logo-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="logo-icon-32.png">
+<link rel="apple-touch-icon" href="logo-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE elegant academic call for participation: calm, precise, credible
+   IDEA a regulator's printed spectrum band plan, set like a journal article
+   PICTURE a fine band-plan grid of licence blocks x service areas, cells in ultramarine shades by winning bidder
+   COLOUR white ground, ink #14110f, ultramarine #1d2bd8 leading, cool greys; night #0d0e18
+   TYPE Spectral 500 display + Inter text
+   LAYOUT laptop: title and key facts across the top, band plan full width beneath; phone: title, facts, scrollable band plan, sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ebecf3);--soft:light-dark(#5b5f6b,#a4a8b8);--line:light-dark(#e4e5ea,#262838);--panel:light-dark(#f6f7fa,#141626);--ultra:light-dark(#1d2bd8,#7d88ff);--c1:#1d2bd8;--c2:#4a58e6;--c3:#7d88f0;--c4:#aab2f6;--c5:#0f177a;--none:light-dark(#e9eaf0,#24273a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:16px}
+h3{font-size:21px;margin-bottom:8px}
+p{margin:0 0 14px;max-width:66ch}
+a{color:var(--ultra);text-underline-offset:3px}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.scroll{overflow-x:auto}
+.lead{font-size:18px;color:var(--soft)}
+.rule{border-top:1px solid var(--line)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ultra);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:14px max(5vw,16px)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:Spectral,serif;font-size:21px;font-weight:600;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand span{color:var(--ultra)}
+.brand img{height:30px;width:auto;flex:none}
+.wm-d{display:none}
+:root[data-theme=dark] .wm-l{display:none}:root[data-theme=dark] .wm-d{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .wm-l{display:none}:root:not([data-theme=light]) .wm-d{display:block}}
+.links{display:flex;gap:24px}
+.links a{color:var(--soft);text-decoration:none;font-size:15px;padding:6px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.links a:hover{color:var(--ink);border-color:var(--ink)}
+@media(max-width:760px){.links{width:100%;overflow-x:auto;gap:20px}.links a{flex:none}}
+</style>
+<nav><div class="wrap">
+<a class="brand" href="#top" aria-label="EvoSpecWDP home"><img class="wm-l" src="logo-wordmark.svg" alt="EvoSpecWDP"><img class="wm-d" src="logo-wordmark-dark.svg" alt="EvoSpecWDP"></a>
+<div class="links"><a href="#problem">Problem</a><a href="#data">Dataset</a><a href="#evaluation">Evaluation</a><a href="#participate">Take part</a><a href="#timeline">Timeline</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<style>
+.hero{padding-bottom:clamp(24px,3vw,40px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+@media(max-width:820px){.hero .top{grid-template-columns:minmax(0,1fr)}}
+.kicker{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--ultra);font-weight:500;margin-bottom:18px}
+.kicker img{width:36px;height:auto;flex:none}
+.hero h1{font-size:clamp(36px,5vw,60px)}
+.hero .lead{margin-top:20px}
+.facts{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;font-size:15px;border-left:1px solid var(--line);padding-left:24px}
+@media(max-width:820px){.facts{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px}}
+.facts dt{color:var(--soft)}
+.facts dd{margin:0;font-weight:500;white-space:nowrap}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:24px;font-size:14px;color:var(--soft)}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ultra);box-shadow:0 0 0 4px color-mix(in srgb,var(--ultra) 18%,transparent)}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+<div class="top">
+<div>
+<div class="kicker"><img src="logo-unpas.png" alt="Universitas Pasundan logo">A proposed competition at GECCO 2027, organized at Universitas Pasundan</div>
+<h1>Evolutionary Winner Determination for Spectrum Auctions</h1>
+<p class="lead">Design an evolutionary or nature-inspired algorithm for a problem regulators solve for real: choosing which package bids win a spectrum auction, so that revenue is maximal and no licence is sold twice.</p>
+<div class="status">Pending acceptance by GECCO 2027 · decision on 8 January 2027</div>
+</div>
+<dl class="facts">
+<dt>Conference</dt><dd>GECCO 2027</dd>
+<dt>Venue</dt><dd>Kraków, Poland</dd>
+<dt>Dates</dt><dd>12–16 July 2027</dd>
+<dt>Opens</dt><dd>1 February 2027</dd>
+<dt>Entries close</dt><dd>15 June 2027</dd>
+<dt>Prize</dt><dd>USD 250 (ACM SIGEVO)</dd>
+</dl>
+</div>
+</div></header>
+
+<style>
+.plan{padding-top:0}
+.sheet{border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,28px);background:var(--bg);box-shadow:0 1px 0 var(--line),0 24px 48px -32px color-mix(in srgb,var(--ultra) 35%,transparent)}
+.sheet header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-bottom:16px;font-size:14px;color:var(--soft)}
+.sheet header b{font-family:Spectral,serif;font-size:18px;font-weight:500;color:var(--ink)}
+.grid{display:grid;grid-template-columns:4.5em repeat(14,minmax(40px,1fr));gap:3px;min-width:740px}
+.grid .h{font-size:13px;color:var(--soft);text-align:center;align-self:end;line-height:1.2;padding-bottom:6px}
+.grid .r{font-family:Spectral,serif;font-size:17px;align-self:center}
+.cell{height:46px;border-radius:3px;background:var(--none);opacity:0;animation:in .5s ease forwards}
+@keyframes in{to{opacity:1}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:14px;color:var(--soft)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:8px}
+.note{font-size:14px;color:var(--soft);margin:10px 0 0}
+</style>
+<section class="band plan" aria-label="Illustrative band plan"><div class="wrap">
+<figure class="sheet" style="margin:0">
+<header><b>An auction result is a band plan</b><span>4 licence categories × 14 service areas, as in Canada's 700 MHz auction (2014)</span></header>
+<div class="scroll"><div class="grid" id="grid"></div></div>
+<div class="legend" id="legend"></div>
+<figcaption class="note">Illustration, not real results. Each shade is one winning bidder; the winner determination problem decides which package bids produce this map.</figcaption>
+</figure>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:14px;padding:clamp(20px,2.4vw,28px);background:var(--panel)}
+.formula{font:400 18px/1.9 "Cambria Math","STIX Two Math",Spectral,Georgia,serif;overflow-x:auto;white-space:nowrap;margin:6px 0 16px}
+.formula .k{color:var(--soft);font-family:Inter,sans-serif;font-size:14px;margin-left:10px}
+dl.terms{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:15px;border-top:1px solid var(--line);padding-top:14px}
+dl.terms dt{font-family:Spectral,serif;font-style:italic;font-size:17px}
+dl.terms dd{margin:0;color:var(--soft)}
+</style>
+<section class="band rule" id="problem"><div class="wrap two">
+<div>
+<h2>Who wins the auction?</h2>
+<p>An auction offers a set of items. Each item is a licence category in one service area and holds a fixed number of identical frequency blocks. Each bidder submits package bids: a bid asks for blocks of several items at one price, and at most one bid per bidder can win.</p>
+<p>The task is to choose the winning bids that maximise total revenue without allocating more blocks than exist. Regulators solve exactly this problem after the supplementary round of a combinatorial clock auction. It is NP-hard and tightly constrained, which makes it a natural test bed for evolutionary combinatorial optimisation: representations, repair of infeasible allocations, local search hybrids and immune-inspired operators.</p>
+</div>
+<div class="card">
+<h3>Formulation</h3>
+<div class="formula">
+max Σ<sub>j</sub> p<sub>j</sub> x<sub>j</sub><br>
+Σ<sub>j</sub> a<sub>jm</sub> x<sub>j</sub> ≤ c<sub>m</sub><span class="k">for every item m</span><br>
+Σ<sub>j∈B<sub>i</sub></sub> x<sub>j</sub> ≤ 1<span class="k">for every bidder i</span><br>
+x<sub>j</sub> ∈ {0, 1}
+</div>
+<dl class="terms">
+<dt>p<sub>j</sub></dt><dd>price of bid j</dd>
+<dt>a<sub>jm</sub></dt><dd>blocks of item m requested by bid j</dd>
+<dt>c<sub>m</sub></dt><dd>blocks available of item m</dd>
+<dt>B<sub>i</sub></dt><dd>the bids of bidder i (XOR bids)</dd>
+</dl>
+</div>
+</div></section>
+
+<style>
+.alt{background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:500;border-bottom:1px solid var(--ink)}
+td b{font-family:Spectral,serif;font-size:18px;font-weight:500}
+.num{white-space:nowrap}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px 32px;margin-top:28px}
+.kit div{border-top:1px solid var(--line);padding-top:12px}
+.kit h3{font-size:18px;margin-bottom:4px}
+.kit p{font-size:15px;color:var(--soft);margin:0}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft)}}
+</style>
+<section class="band alt" id="data"><div class="wrap">
+<h2>One shared dataset, real and synthetic</h2>
+<p class="lead">Every participant works on the same dataset, released when the competition opens and used for the final ranking.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Set</th><th>Source</th><th>Instances</th><th>Reference value</th></tr></thead>
+<tbody>
+<tr><td data-l="Set"><b>Real</b></td><td data-l="Source">Clock and supplementary round bids published by ISED Canada for its combinatorial clock auctions: 700 MHz (2014), and 2500 MHz (2015) and 600 MHz (2019) once data is confirmed</td><td data-l="Instances" class="num">1 to 3</td><td data-l="Reference value">Proven optimum (MIP solver)</td></tr>
+<tr><td data-l="Set"><b>Synthetic</b></td><td data-l="Source">Spectrum Auction Test Suite (SATS), Multi-Region Value Model, calibrated on the 2014 Canadian auction; small to large</td><td data-l="Instances" class="num">20 to 27</td><td data-l="Reference value">Proven optimum where possible, otherwise best known</td></tr>
+</tbody>
+</table></div>
+<div class="kit">
+<div><h3>Evaluator</h3><p>Python program that checks feasibility and computes revenue, exactly as the organizers will.</p></div>
+<div><h3>Starter kit</h3><p>Instance reader, solution writer and a runnable example, so a first entry takes an afternoon.</p></div>
+<div><h3>Baselines</h3><p>Greedy, a simple genetic algorithm and the organizer's immune-inspired algorithm, for reference only and not ranked.</p></div>
+</div>
+</div></section>
+
+<style>
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:820px){.steps3{grid-template-columns:minmax(0,1fr)}}
+.steps3 .card h3{font-size:19px}
+.steps3 .card p{font-size:15px;color:var(--soft);margin:0}
+ul.fine{margin:0;padding:0;list-style:none}
+ul.fine li{padding:12px 0 12px 26px;border-bottom:1px solid var(--line);position:relative;font-size:15px}
+ul.fine li::before{content:"";position:absolute;left:4px;top:21px;width:8px;height:8px;border:1.5px solid var(--ultra);border-radius:50%}
+</style>
+<section class="band" id="evaluation"><div class="wrap">
+<h2>Evaluated under identical conditions</h2>
+<p class="lead">The organizers run every entry themselves, so all algorithms meet the same machine, time limit and seeds.</p>
+<div class="steps3" style="margin-top:28px">
+<div class="card"><h3>Same budget</h3><p>One CPU core, 60 seconds per run, 10 independent runs per instance with fixed seeds.</p></div>
+<div class="card"><h3>Quality of a run</h3><p>Gap to the reference value, (reference − revenue) / reference. An infeasible allocation scores zero revenue.</p></div>
+<div class="card"><h3>Final ranking</h3><p>Rank per instance by median gap; best mean rank over all instances wins. Ties go to mean gap, then to instances solved to the reference value.</p></div>
+</div>
+<div class="two" style="margin-top:clamp(32px,4vw,56px)">
+<div>
+<h3>Fair play</h3>
+<ul class="fine">
+<li>One algorithm with one parameter setting for all instances.</li>
+<li>No stored solutions or instance-specific settings in the code.</li>
+<li>A search component that is evolutionary, swarm, immune or otherwise nature-inspired. Hybrids are welcome; an off-the-shelf MIP solver on the whole instance is not.</li>
+<li>Organizers do not submit entries.</li>
+</ul>
+</div>
+<div>
+<h3>Code and prizes</h3>
+<p>Each entry includes runnable code (Python, or any language in a Docker image) that reproduces its results. Code is seen only by the organizers, used only to verify and run the entry, and never released. Participants keep all rights to their code.</p>
+<p>ACM SIGEVO awards USD 250 to the top-ranked entry, and the organizers issue certificates to the top three. Additional prizes from partner universities will be announced here.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+.flow div{padding:18px 20px 0 0}
+.flow b{display:block;font-family:Spectral,serif;font-size:34px;font-weight:400;color:var(--ultra);line-height:1}
+.flow h3{font-size:19px;margin:10px 0 6px}
+.flow p{font-size:15px;color:var(--soft);margin:0}
+@media(max-width:820px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}}
+@media(max-width:480px){.flow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="participate"><div class="wrap">
+<h2>How to take part</h2>
+<div class="flow">
+<div><b>i</b><h3>Download</h3><p>Get the dataset, evaluator and starter kit from this site when the competition opens on 1 February 2027.</p></div>
+<div><b>ii</b><h3>Develop</h3><p>Build your algorithm and test it on the dataset with the evaluator.</p></div>
+<div><b>iii</b><h3>Submit</h3><p>Send your code and a short description by 15 June 2027. Submission instructions will be posted here.</p></div>
+<div><b>iv</b><h3>Results</h3><p>The ranking is presented at GECCO 2027 in Kraków. Top entries are invited to present their approach.</p></div>
+</div>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;max-width:860px}
+.tl li{display:grid;grid-template-columns:10em minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.tl time{font-family:Spectral,serif;font-size:21px;white-space:nowrap}
+.tl .key time,.tl .key span{color:var(--ultra)}
+.tl small{display:block;color:var(--soft);font-size:14px}
+@media(max-width:520px){.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="band" id="timeline"><div class="wrap">
+<h2>Timeline</h2>
+<ol class="tl">
+<li><time>8 Jan 2027</time><span>GECCO 2027 announces accepted competitions</span></li>
+<li><time>1 Feb 2027</time><span>Dataset, evaluator and starter kit released; the competition opens</span></li>
+<li><time>15 Apr 2027</time><span>Optional two-page method description for the GECCO Companion<small>To be aligned with the Companion deadlines once announced</small></span></li>
+<li class="key"><time>15 Jun 2027</time><span>Final entries with code</span></li>
+<li><time>1 Jul 2027</time><span>Results reported to the GECCO Competitions Chairs</span></li>
+<li><time>12–16 Jul 2027</time><span>Results presented at GECCO 2027, Kraków</span></li>
+</ol>
+</div></section>
+
+<style>
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:14px 0;font-family:Spectral,serif;font-size:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--ultra);font-family:Inter,sans-serif;font-size:22px;line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--soft);font-size:15px}
+</style>
+<section class="band alt faq" id="faq"><div class="wrap two">
+<div>
+<h2>Questions</h2>
+<p class="lead">Anything not covered here? Write to the organizer.</p>
+</div>
+<div>
+<details><summary>Who can enter?</summary><p>Anyone: individual researchers, research groups and student teams. Teams count as one entry. Only the organizers may not enter.</p></details>
+<details><summary>Do I have to attend GECCO to compete?</summary><p>No. Entries are submitted online and run by the organizers. Authors of a two-page method description in the GECCO Companion follow the conference's registration rules.</p></details>
+<details><summary>Which languages can I use?</summary><p>Python, or any language packaged in a Docker image, as long as the code runs on one CPU core and reproduces your results.</p></details>
+<details><summary>Can I use an exact solver?</summary><p>As a sub-routine inside a nature-inspired search, yes. Calling an off-the-shelf MIP solver on the whole instance is not allowed.</p></details>
+<details><summary>Will my code be published?</summary><p>No. Only the organizers see it, to verify and run your entry. You keep all rights.</p></details>
+</div>
+</div></section>
+
+<style>
+.org{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:820px){.org{grid-template-columns:minmax(0,1fr)}}
+.org h3{font-size:26px}
+.aff{color:var(--soft);font-size:15px;margin-bottom:16px}
+.orgname{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.orgname img{width:56px;height:auto;flex:none}
+.orgname h3{margin:0}
+.mail{font-family:Spectral,serif;font-size:clamp(20px,2.4vw,26px);overflow-wrap:anywhere}
+</style>
+<section class="band" id="contact"><div class="wrap org">
+<div>
+<h2>Organizer</h2>
+<div class="orgname"><img src="logo-unpas.png" alt="Universitas Pasundan logo"><h3>Dr. Ayi Purbasari</h3></div>
+<p class="aff">Department of Informatics Engineering, Faculty of Engineering, Universitas Pasundan, Bandung, Indonesia</p>
+<p>Associate Professor at Universitas Pasundan, teaching since 2008, including the Optimisation Algorithms course. PhD in Electrical Engineering and Informatics, Institut Teknologi Bandung (2014). Her research applies immune-inspired optimisation to the winner determination problem in spectrum combinatorial auctions and has produced the registered WDP-solver software.</p>
+</div>
+<div class="card" style="align-self:start">
+<h3>Contact</h3>
+<p style="color:var(--soft);font-size:15px">Questions about the competition, data or rules:</p>
+<p class="mail"><a href="mailto:pbasari@unpas.ac.id">pbasari@unpas.ac.id</a></p>
+<p style="color:var(--soft);font-size:14px;margin:0">Participants from APTIKOM member universities and student teams across Indonesia are especially welcome.</p>
+</div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft);padding:28px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:center}
+.host{display:inline-flex;align-items:center;gap:10px}
+.host img{width:28px;height:auto}
+</style>
+<footer><div class="wrap">
+<span>EvoSpecWDP · proposed competition at GECCO 2027, Kraków</span>
+<span class="host"><img src="logo-unpas.png" alt="">Universitas Pasundan, Bandung, Indonesia</span>
+</div></footer>
+
+<script>
+{
+const areas=['NL','NS & PE','NB','E. QC','S. QC','E. ON','N. QC','S. ON','N. ON','MB','SK','AB','BC','North'];
+const cats=['A','BC','DE','C1C2'];
+const names=['Bidder 1','Bidder 2','Bidder 3','Bidder 4','Bidder 5','Unsold'];
+const vars=['--c1','--c2','--c3','--c4','--c5','--none'];
+let s=20270712;
+const rnd=()=>(s=s*16807%2147483647)/2147483647;
+let html='<div></div>'+areas.map(a=>'<div class="h">'+a+'</div>').join('');
+let n=0;
+cats.forEach((c,ci)=>{
+  html+='<div class="r">'+c+'</div>';
+  let cur=Math.floor(rnd()*5);
+  areas.forEach((a,ai)=>{
+    if(rnd()<.28)cur=Math.floor(rnd()*5);
+    const k=(ci===3&&ai===13)?5:cur;
+    html+='<div class="cell" style="background:var('+vars[k]+');animation-delay:'+(n++*12)+'ms" title="'+c+' · '+a+': '+names[k]+'"></div>';
+  });
+});
+document.getElementById('grid').innerHTML=html;
+document.getElementById('legend').innerHTML=names.map((nm,i)=>'<span><i style="background:var('+vars[i]+')"></i>'+nm+'</span>').join('');
+}
+</script>
+</body>
+</html>
